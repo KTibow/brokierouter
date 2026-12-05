@@ -48,6 +48,7 @@ ARENA_TO_OR: dict[str, tuple[str, bool]] = {
     "Claude Sonnet 5.5 (xHigh)": ("anthropic/claude-sonnet-5.5", True),
     "Claude Fable 5 (High)": ("anthropic/claude-fable-5", True),
     "Claude Fable 5.1 (Max)": ("anthropic/claude-fable-5.1", True),
+    "Claude Fable 5.2 (Max)": ("anthropic/claude-fable-5.2", True),
     # Cohere
     "Command A (03-2025)": ("cohere/command-a", False),
     "Command R (08-2024)": ("cohere/command-r-08-2024", False),
@@ -97,6 +98,8 @@ ARENA_TO_OR: dict[str, tuple[str, bool]] = {
     "Gemini 3.8 Flash (High)": ("google/gemini-3.8-flash", True),
     "Gemini 4 Argon (High)": ("google/gemini-4-argon", True),
     "Gemini 4 Carbon (High)": ("google/gemini-4-carbon", True),
+    "Gemini 4 Hydrogen (High)": ("google/gemini-4-hydrogen", True),
+    "Gemini 4 Neon (High)": ("google/gemini-4-neon", True),
     # Google Gemma
     "Gemma 2 27B IT": ("google/gemma-2-27b-it", False),
     "Gemma 3 12B IT": ("google/gemma-3-12b-it", False),
@@ -153,6 +156,9 @@ ARENA_TO_OR: dict[str, tuple[str, bool]] = {
     "GPT-6 Astra (Max)": ("openai/gpt-6-astra", True),
     "GPT-6 Luna (Max)": ("openai/gpt-6-luna", True),
     "GPT-6.1 Sol (Max)": ("openai/gpt-6.1-sol", True),
+    "GPT-6.1 Terra (Max)": ("openai/gpt-6.1-terra", True),
+    "GPT-6.2 Sol (Max)": ("openai/gpt-6.2-sol", True),
+    "GPT-6.2 Astra (Max)": ("openai/gpt-6.2-astra", True),
     "gpt-oss-120b": ("openai/gpt-oss-120b", True),
     "gpt-oss-20b": ("openai/gpt-oss-20b", True),
     "o1 (2024-12-17)": ("openai/o1", True),
@@ -322,6 +328,7 @@ ARENA_TO_OR: dict[str, tuple[str, bool]] = {
     "Inkling": ("thinkingmachines/inkling", True),
     "Inkling-Small": ("thinkingmachines/inkling-small", True),
     "Inkling 2 Small": ("thinkingmachines/inkling-2-small", True),
+    "Inkling 2 Mini": ("thinkingmachines/inkling-2-mini", True),
     "Beam 1.0 501B A23B": ("reflection/beam-1.0-501b-a23b", True),
 }
 
