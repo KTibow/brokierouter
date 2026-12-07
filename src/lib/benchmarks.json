@@ -1,68 +1,74 @@
 {
   "gemini-3.1-flash-lite-preview": {
     "google-free": {
-      "tps": 139,
-      "ttfb": 773
+      "tps": 216,
+      "ttfb": 1547
     }
   },
-  "gemini-3.7-flash": {
+  "gemini-4-hydrogen": {
     "google-free": {
-      "tps": 93,
-      "ttfb": 54132
+      "tps": 157,
+      "ttfb": 13589
     }
   },
   "gemini-robotics-er-2-preview": {
     "google-free": {
-      "tps": 53,
-      "ttfb": 957
+      "tps": 149,
+      "ttfb": 3441
     }
   },
   "google/gemini-2.5-flash": {
     "google-free": {
-      "tps": 179,
-      "ttfb": 487
+      "tps": 211,
+      "ttfb": 486
     }
   },
   "google/gemini-2.5-flash-lite": {
     "google-free": {
-      "tps": 311,
-      "ttfb": 293
+      "tps": 55,
+      "ttfb": 442
     }
   },
   "google/gemini-3-flash-preview": {
     "google-free": {
-      "tps": 167,
-      "ttfb": 1985
+      "tps": 169,
+      "ttfb": 3564
     }
   },
   "google/gemini-3.1-flash-lite": {
     "google-free": {
-      "tps": 165,
-      "ttfb": 514
+      "tps": 189,
+      "ttfb": 2250
     }
   },
   "google/gemini-3.5-flash": {
     "google-free": {
-      "tps": 122,
-      "ttfb": 5476
+      "tps": 127,
+      "ttfb": 9246
     }
   },
   "google/gemini-3.5-flash-lite": {
     "google-free": {
-      "tps": 121,
-      "ttfb": 532
+      "tps": 245,
+      "ttfb": 452
     }
   },
   "google/gemini-3.6-flash": {
     "google-free": {
-      "tps": 137,
-      "ttfb": 5017
+      "tps": 119,
+      "ttfb": 4519
     }
   },
   "google/gemma-4-26b-a4b-it": {
     "google-free": {
       "tps": 38,
-      "ttfb": 552
+      "ttfb": 697
+    }
+  },
+  "google/gemma-4-31b-it": {
+    "google-free": {
+      "tps": 26,
+      "ttfb": 25412
     }
   },
   "meta-llama/llama-3.1-8b-instruct": {
