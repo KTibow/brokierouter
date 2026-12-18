@@ -18,9 +18,6 @@ jobs:
           runtime: node@latest
           cache: true
           version: latest
-      - uses: astral-sh/setup-uv@v4
-
-      - run: uv run scripts/fetch_arena.py
 
       - run: pnpm run fetch:endpoints
         env:

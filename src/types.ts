@@ -15,8 +15,8 @@ export type Model = {
   id: string;
   name: string;
   providers: Provider[];
-  elo_direct: number | null;
-  elo_thinking: number | null;
+  /** Singularity Index by reasoning effort ("default" when SI has no effort profile) */
+  si?: Record<string, number>;
   token_use_direct?: number;
   token_use_thinking?: number;
 };

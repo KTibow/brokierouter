@@ -16,8 +16,9 @@ import {
   ZDRResponseSchema,
 } from "./types.ts";
 import { safeParse } from "valibot";
-import { fetchValidated, readJSONOr, readValidated } from "./lib/fetch.ts";
+import { fetchValidated, readValidated } from "./lib/fetch.ts";
 import { displayName } from "./lib/normalize.ts";
+import { fetchSI } from "./lib/si.ts";
 import {
   BENCHMARKS,
   GROQ_TPM,
@@ -390,10 +391,6 @@ const providers = {
 
 // ─── merge ──────────────────────────────────────────────────────────────
 
-type EloMap = Record<
-  string,
-  { elo_direct: number | null; elo_thinking: number | null }
->;
 
 // Reconstruct old-style "provider/tag" key for benchmark & override lookups
 const providerKey = (p: Provider): string => {
@@ -406,7 +403,6 @@ const merge = (
   orModels: Map<string, { name: string; providers: Provider[] }>,
   hcProviders: Map<string, Provider[]>,
   providerResults: { name: string; result: ParseResult }[],
-  elos: EloMap,
 ): Model[] => {
   const dropped: string[] = [];
   const unofficial: string[] = [];
@@ -423,8 +419,6 @@ const merge = (
         tps: p.tps ?? null,
         ttfb: p.ttfb ?? null,
       })),
-      elo_direct: elos[id]?.elo_direct ?? null,
-      elo_thinking: elos[id]?.elo_thinking ?? null,
       ...(TOKEN_USE_PROXIES[id]?.direct !== undefined
         ? { token_use_direct: TOKEN_USE_PROXIES[id].direct }
         : {}),
@@ -441,9 +435,7 @@ const merge = (
         id,
         name: displayName(nameFallback),
         providers: [],
-        elo_direct: elos[id]?.elo_direct ?? null,
-        elo_thinking: elos[id]?.elo_thinking ?? null,
-        ...(TOKEN_USE_PROXIES[id]?.direct !== undefined
+          ...(TOKEN_USE_PROXIES[id]?.direct !== undefined
           ? { token_use_direct: TOKEN_USE_PROXIES[id].direct }
           : {}),
         ...(TOKEN_USE_PROXIES[id]?.thinking !== undefined
@@ -529,16 +521,10 @@ const merge = (
     for (const id of unofficial) console.warn(`  ${id}`);
   }
 
-  return [...models.values()].sort((a, b) => {
-    const aElo = Math.max(a.elo_direct ?? 0, a.elo_thinking ?? 0);
-    const bElo = Math.max(b.elo_direct ?? 0, b.elo_thinking ?? 0);
-    return bElo - aElo;
-  });
+  return [...models.values()];
 };
 
 // ─── main ───────────────────────────────────────────────────────────────
-
-const elos: EloMap = readJSONOr("data/arena.json", null) ?? {};
 
 const endpointData: Record<string, EndpointData[]> = {};
 if (existsSync("data/endpoints")) {
@@ -600,6 +586,12 @@ const providerResults = [
 
 const hcProviders = providers.hackclub.parse(hcData, orModels, zdrEndpoints);
 
-const models = merge(orModels, hcProviders, providerResults, elos);
+const merged = merge(orModels, hcProviders, providerResults);
+const siScores = await fetchSI(merged);
+const best = (m: Model) => Math.max(0, ...Object.values(m.si ?? {}));
+const models = merged
+  .map((m) => (siScores[m.id] ? { ...m, si: siScores[m.id] } : m))
+  .sort((a, b) => best(b) - best(a));
+console.log(`SI scores for ${Object.keys(siScores).length} models`);
 writeFileSync("models.json", JSON.stringify(models, null, 2));
 console.log(`Built models.json with ${models.length} models`);
